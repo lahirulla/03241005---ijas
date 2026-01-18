@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PC Consultant - Smart PC Recommendations</title>
+    <meta name="description" content="Get personalized PC recommendations with AI-powered consultation and multimedia features">
+    <meta name="keywords" content="PC consultant, AI recommendations, computer builder, gaming PC, work PC">
+    <meta name="author" content="AI PC Consultant">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-desktop"></i>
+                <span>AI PC Consultant</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#multimedia" class="nav-link" data-page="multimedia">
+                    <i class="fas fa-photo-video"></i>
+                    <span>Multimedia</span>
+                </a>
+                <a href="#consultation" class="nav-link" data-page="consultation">
+                    <i class="fas fa-robot"></i>
+                    <span>Consultation</span>
+                </a>
+                <a href="#feedback" class="nav-link" data-page="feedback">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Feedback</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Dark Mode Toggle - Fixed Position in Right Corner -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home-page" class="page-section active">
+            <div class="hero">
+                <div class="colorful-points">
+                    <div class="point"></div>
+                    <div class="point"></div>
+                    <div class="point"></div>
+                    <div class="point"></div>
+                    <div class="point"></div>
+                    <div class="point"></div>
+                    <div class="point"></div>
+                    <div class="point"></div>
+                </div>
+                <div class="hero-content">
+                    <h1>AI PC Consultant</h1>
+                    <p>Get personalized PC recommendations with advanced multimedia experience</p>
+                    <button class="cta-button" id="startConsultation">
+                        <i class="fas fa-robot"></i>
+                        Start Consultation
+                    </button>
+                    <div class="hero-features">
+                        <div class="feature-item" onclick="window.pcConsultant.navigateToMultimedia('video')">
+                            <i class="fas fa-video"></i>
+                            <span>PC Building Guide</span>
+                        </div>
+                        <div class="feature-item" onclick="window.pcConsultant.navigateToMultimedia('audio')">
+                            <i class="fas fa-headphones"></i>
+                            <span>Audio Reviews</span>
+                        </div>
+                        <div class="feature-item" onclick="window.pcConsultant.navigateToMultimedia('3d')">
+                            <i class="fas fa-cube"></i>
+                            <span>3D PC Showcase</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-carousel">
+                        <img src="photos/gaming pc.png" alt="Gaming PC" class="pc-showcase active">
+                        <img src="photos/work pc.png" alt="Work PC" class="pc-showcase">
+                        <img src="photos/creater pc.png" alt="Creator PC" class="pc-showcase">
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-btn prev" id="prevImage">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn next" id="nextImage">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multimedia Page -->
+        <section id="multimedia-page" class="page-section">
+            <div class="multimedia-container">
+                <h2>Experience Our Multimedia Features</h2>
+                <div class="multimedia-grid">
+                    <div class="multimedia-card">
+                        <div class="video-container">
+                            <video id="demoVideo" poster="https://via.placeholder.com/400x225/6366f1/ffffff?text=PC+Building+Guide">
+                                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                Your browser does not support video tag.
+                            </video>
+                            <button class="video-play-btn" id="playVideo">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                        <h3>PC Building Guide</h3>
+                        <p>Watch our comprehensive video guide</p>
+                    </div>
+                    
+                    <div class="multimedia-card">
+                        <div class="audio-player">
+                            <div class="audio-visualizer">
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                            </div>
+                            <audio id="audioReview" preload="auto">
+                                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                            <div class="audio-controls">
+                                <button class="audio-btn" id="playAudio">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <div class="audio-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="audioProgress"></div>
+                                    </div>
+                                    <span class="time-display" id="timeDisplay">0:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>Audio Reviews</h3>
+                        <p>Listen to expert PC reviews</p>
+                    </div>
+                    
+                    <div class="multimedia-card">
+                        <div class="animation-container">
+                            <canvas id="pcAnimation" width="400" height="225"></canvas>
+                            <div class="pc-3d-controls">
+                                <button class="pc-3d-btn" id="rotateLeft">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="pc-3d-btn" id="rotateRight">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                <button class="pc-3d-btn" id="toggleRotation">
+                                    <i class="fas fa-pause"></i>
+                                </button>
+                                <button class="pc-3d-btn" id="changeModel">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                            </div>
+                            <div class="pc-3d-info">
+                                <span class="pc-model-name" id="modelName">Gaming PC</span>
+                                <span class="pc-model-specs" id="modelSpecs">RTX 4070 • Intel i7</span>
+                            </div>
+                        </div>
+                        <h3>3D PC Showcase</h3>
+                        <p>Interactive 3D animations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultation Page -->
+        <section id="consultation-page" class="page-section">
+            <div class="consultation-hero">
+                <div class="consultation-hero-content">
+                    <h2>Find Your Perfect PC</h2>
+                    <p>Let our AI guide you to the ideal configuration for your needs</p>
+                </div>
+                <div class="consultation-hero-images">
+                    <div class="pc-showcase-grid">
+                        <div class="pc-card">
+                            <img src="photos/gaming pc.png" alt="Gaming PC" class="pc-image">
+                            <div class="pc-overlay">
+                                <h3>Gaming</h3>
+                                <p>Maximum performance</p>
+                            </div>
+                        </div>
+                        <div class="pc-card">
+                            <img src="photos/work pc.png" alt="Work PC" class="pc-image">
+                            <div class="pc-overlay">
+                                <h3>Work</h3>
+                                <p>Productivity focused</p>
+                            </div>
+                        </div>
+                        <div class="pc-card">
+                            <img src="photos/creater pc.png" alt="Creator PC" class="pc-image">
+                            <div class="pc-overlay">
+                                <h3>Creator</h3>
+                                <p>Creative powerhouse</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-container">
+                <h2>Your PC Requirements</h2>
+                <div class="dynamic-stats" id="dynamicStats">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <span class="stat-number" data-target="15234">0</span>
+                            <span>Consultations Today</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <span class="stat-number" data-target="89">0</span>
+                            <span>Active Now</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <span class="stat-number" data-target="4.8">0</span>
+                            <span>Avg Rating</span>
+                        </div>
+                    </div>
+                </div>
+                <form id="pcForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="budget">Budget</label>
+                            <select id="budget" name="budget" required>
+                                <option value="">Select budget</option>
+                                <option value="1000">Under $1000</option>
+                                <option value="2000">$1000 - $2000</option>
+                                <option value="3000">$2000 - $3000</option>
+                                <option value="3000+">Above $3000</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="usage">Primary Use</label>
+                            <select id="usage" name="usage" required>
+                                <option value="">Select use</option>
+                                <option value="gaming">Gaming</option>
+                                <option value="work">Work</option>
+                                <option value="content">Content Creation</option>
+                                <option value="general">General</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="portability">Type</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="portability" value="desktop" required>
+                                    <span class="radio-custom"></span>
+                                    Desktop
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="portability" value="laptop">
+                                    <span class="radio-custom"></span>
+                                    Laptop
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="live-recommendations" id="liveRecommendations">
+                        <div class="trending-header">
+                            <h3>Trending Configurations</h3>
+                            <button class="add-photo-btn" id="addPhotoBtn">
+                                <i class="fas fa-plus"></i>
+                                Add Photo
+                            </button>
+                        </div>
+                        <div class="trending-grid" id="trendingGrid">
+                            <div class="trending-item">
+                                <img src="photos/gaming pc.png" alt="Gaming PC" class="trending-image">
+                                <div class="trending-content">
+                                    <div class="trending-name">Gaming Pro</div>
+                                    <div class="trending-price">$2,499</div>
+                                    <div class="trending-stats">
+                                        <span><i class="fas fa-star"></i> 4.9</span>
+                                        <span><i class="fas fa-shopping-cart"></i> 234</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="trending-item">
+                                <img src="photos/work pc.png" alt="Work PC" class="trending-image">
+                                <div class="trending-content">
+                                    <div class="trending-name">Business Elite</div>
+                                    <div class="trending-price">$1,799</div>
+                                    <div class="trending-stats">
+                                        <span><i class="fas fa-star"></i> 4.7</span>
+                                        <span><i class="fas fa-shopping-cart"></i> 189</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="trending-item">
+                                <img src="photos/creater pc.png" alt="Creator PC" class="trending-image">
+                                <div class="trending-content">
+                                    <div class="trending-name">Creator Studio</div>
+                                    <div class="trending-price">$3,299</div>
+                                    <div class="trending-stats">
+                                        <span><i class="fas fa-star"></i> 4.8</span>
+                                        <span><i class="fas fa-shopping-cart"></i> 156</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-magic"></i>
+                        Get Recommendations
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Feedback Page -->
+        <section id="feedback-page" class="page-section">
+            <div class="feedback-container">
+                <h2>We Value Your Feedback</h2>
+                <p>Help us improve your AI PC Consultant experience</p>
+                
+                <form id="feedbackForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Feedback Category</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select category</option>
+                            <option value="general">General Feedback</option>
+                            <option value="consultation">PC Consultation</option>
+                            <option value="multimedia">Multimedia Features</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rating">Overall Experience</label>
+                        <div class="rating-group">
+                            <div class="rating-stars" id="ratingStars">
+                                <i class="fas fa-star" data-rating="1"></i>
+                                <i class="fas fa-star" data-rating="2"></i>
+                                <i class="fas fa-star" data-rating="3"></i>
+                                <i class="fas fa-star" data-rating="4"></i>
+                                <i class="fas fa-star" data-rating="5"></i>
+                            </div>
+                            <span class="rating-text" id="ratingText">Click to rate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Feedback</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Share your thoughts, suggestions, or report issues..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <span class="checkmark"></span>
+                            Send me updates about new features
+                        </label>
+                    </div>
+                    
+                    <div class="feedback-actions">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Feedback
+                        </button>
+                        <button type="button" class="secondary-btn" id="clearForm">
+                            <i class="fas fa-redo"></i>
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="feedback-stats">
+                    <h3>Community Feedback</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <span class="stat-number">1,247</span>
+                                <span>Total Feedbacks</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <span class="stat-number">4.6</span>
+                                <span>Avg Rating</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <span class="stat-number">89%</span>
+                                <span>Satisfaction</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="recommendations" id="recommendations" style="display: none;">
+            <div class="recommendations-container">
+                <h2>Your PC Recommendations</h2>
+                <div id="recommendationResults" class="recommendation-grid">
+                    <!-- Recommendations will be inserted here -->
+                </div>
+                <button class="new-consultation-btn" id="newConsultation">
+                    <i class="fas fa-redo"></i>
+                    Start New
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 AI PC Consultant</p>
+    </footer>
+
+    <!-- Photo Upload Modal -->
+    <div class="photo-modal" id="photoModal">
+        <div class="photo-modal-content">
+            <div class="photo-modal-header">
+                <h3>Add Custom Photo</h3>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="photo-modal-body">
+                <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Click to upload or drag and drop</p>
+                    <p style="font-size: 0.9rem; color: var(--text-light);">PNG, JPG, GIF up to 10MB</p>
+                </div>
+                <div class="preview-area" id="previewArea" style="display: none;">
+                    <img id="previewImage" alt="Preview">
+                    <div class="preview-actions">
+                        <button class="submit-btn" id="confirmUpload">
+                            <i class="fas fa-check"></i>
+                            Add to Trending
+                        </button>
+                        <button class="secondary-btn" id="cancelUpload">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
